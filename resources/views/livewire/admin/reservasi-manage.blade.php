@@ -6,6 +6,12 @@
     </div>
     @endif
 
+    @if (session('error'))
+    <div class="p-3 mb-4 bg-red-500 text-white rounded">
+        {{ session('error') }}
+    </div>
+    @endif
+
     <h2 class="text-xl font-bold mb-4">Manajemen Reservasi</h2>
 
     <!-- Search & Filter -->
@@ -19,7 +25,8 @@
             <option value="menunggu">Menunggu</option>
             <option value="disetujui">Disetujui</option>
             <option value="ditolak">Ditolak</option>
-            <option value="selesai">Selesai</option>
+            <option value="check_in">Sedang Menginap</option>
+            <option value="check_out">Selesai</option>
         </select>
     </div>
 
@@ -57,13 +64,28 @@
                             @if($r->status == 'menunggu') bg-yellow-100 text-yellow-700
                             @elseif($r->status == 'disetujui') bg-green-100 text-green-700
                             @elseif($r->status == 'ditolak') bg-red-100 text-red-700
-                            @else bg-blue-100 text-blue-700 @endif">
-                            {{ ucfirst($r->status) }}
+                            @elseif($r->status == 'check_in') bg-indigo-100 text-indigo-700
+                            @else bg-gray-200 text-gray-700 @endif">
+                            {{ $r->labelStatus() }}
                         </span>
                     </td>
 
                     <td class="px-6 py-4">
-                        <div class="flex space-x-3">
+                        <div class="flex items-center space-x-3">
+                            @if ($r->status == 'check_in')
+                                <button wire:click="checkOut({{ $r->id }})"
+                                    wire:confirm="Proses check-out? Total tagihan akan digabung dan kamar dikosongkan."
+                                    class="text-indigo-600 hover:text-indigo-900 text-xs font-medium">
+                                    Check-out
+                                </button>
+                            @elseif ($r->status != 'check_out')
+                                <button wire:click="checkIn({{ $r->id }})"
+                                    wire:confirm="Proses check-in tamu ini? Kamar akan berubah menjadi terisi."
+                                    class="text-green-600 hover:text-green-900 text-xs font-medium">
+                                    Check-in
+                                </button>
+                            @endif
+
                             <button wire:click="edit({{ $r->id }})"
                                 class="text-blue-600 hover:text-blue-900">
                                 <i class="fas fa-edit"></i>
@@ -97,7 +119,8 @@
                 <option value="menunggu">Menunggu</option>
                 <option value="disetujui">Disetujui</option>
                 <option value="ditolak">Ditolak</option>
-                <option value="selesai">Selesai</option>
+                <option value="check_in">Sedang Menginap</option>
+                <option value="check_out">Selesai</option>
             </select>
 
             <div class="flex justify-end space-x-3">

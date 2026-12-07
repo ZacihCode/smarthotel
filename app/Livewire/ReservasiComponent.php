@@ -42,6 +42,7 @@ class ReservasiComponent extends Component
 
         Reservasi::create([
             'user_id' => Auth::id(),
+            'tamu_id' => $this->tamuDariUser(),
             'kamar_id' => $this->kamarDipilih->id,
             'check_in' => $this->check_in,
             'check_out' => $this->check_out,
@@ -51,6 +52,26 @@ class ReservasiComponent extends Component
 
         $this->showModal = false;
         session()->flash('success', 'Reservasi berhasil dibuat! Status: Menunggu persetujuan.');
+    }
+
+    /**
+     * Cari data tamu berdasarkan akun yang login, buat kalau belum ada.
+     * Dengan cara ini reservasi dari halaman tamu tetap punya entitas tamu.
+     */
+    private function tamuDariUser(): ?int
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return null;
+        }
+
+        $tamu = \App\Models\Tamu::firstOrCreate(
+            ['email' => $user->email],
+            ['nama' => $user->name]
+        );
+
+        return $tamu->id;
     }
 
     public function cekKetersediaan($kamarId)

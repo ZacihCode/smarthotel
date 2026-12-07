@@ -26,11 +26,50 @@
             <span class="ml-3">Manajemen Kamar</span>
         </a>
 
+        <!-- Manajemen Tamu -->
+        <a href="{{ route('tamu') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('tamu*') ? 'bg-white/20' : '' }}">
+            <i class="fa-solid fa-address-book w-5"></i>
+            <span class="ml-3">Manajemen Tamu</span>
+        </a>
+
         <!-- Manajemen Reservasi -->
         <a href="{{ route('reservasis') }}"
             class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('admin/matches*') ? 'bg-white/20' : '' }}">
             <i class="fa-solid fa-ticket w-5"></i>
             <span class="ml-3">Manajemen Reservasi</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-4 text-[11px] uppercase tracking-wider text-white/50">
+            Layanan Makanan
+        </div>
+
+        <!-- Manajemen Menu -->
+        <a href="{{ route('menu') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('menu*') ? 'bg-white/20' : '' }}">
+            <i class="fa-solid fa-utensils w-5"></i>
+            <span class="ml-3">Manajemen Menu</span>
+        </a>
+
+        <!-- Pesanan Makanan -->
+        <a href="{{ route('pesanan') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('pesanan*') ? 'bg-white/20' : '' }}">
+            <i class="fa-solid fa-receipt w-5"></i>
+            <span class="ml-3">Pesanan Makanan</span>
+        </a>
+
+        <!-- Tagihan -->
+        <a href="{{ route('tagihan') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('tagihan*') ? 'bg-white/20' : '' }}">
+            <i class="fa-solid fa-file-invoice-dollar w-5"></i>
+            <span class="ml-3">Tagihan</span>
+        </a>
+
+        <!-- QR Code Kamar -->
+        <a href="{{ route('qr-kamar') }}"
+            class="flex items-center px-4 py-2 rounded-lg hover:bg-white/10 transition-all {{ request()->is('qr-kamar*') ? 'bg-white/20' : '' }}">
+            <i class="fa-solid fa-qrcode w-5"></i>
+            <span class="ml-3">QR Code Kamar</span>
         </a>
 
     </nav>

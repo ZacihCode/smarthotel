@@ -15,7 +15,11 @@ class IsAdmin
      */
     public function handle($request, Closure $next)
     {
-        if (auth()->user()->role != 'ADMIN') {
+        if (! auth()->check()) {
+            return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        if (auth()->user()->role !== 'ADMIN') {
             return redirect('/')->with('error', 'Anda tidak punya akses');
         }
         return $next($request);
