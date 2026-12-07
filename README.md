@@ -1,3 +1,45 @@
+# Smart Hotel — HMS + KDS
+
+Proyek integrasi dua aplikasi menggunakan REST API.
+
+| Aplikasi | Peran | Port | Laravel |
+|---|---|---|---|
+| **HMS** (root repository ini) | API Provider, memiliki database | 8003 | 10 |
+| **KDS** (folder `kds/`) | API Consumer, tanpa database | 8002 | 13 |
+
+```
+HMS  ──HTTP JSON + X-API-KEY──►  KDS
+```
+
+KDS tidak mengakses database HMS secara langsung. Seluruh pertukaran data
+melewati endpoint REST API yang disediakan HMS dan dicatat pada tabel
+`api_logs`.
+
+## Menjalankan
+
+```bash
+# HMS — dari root repository
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8003
+
+# KDS — dari folder kds/
+cd kds
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve --host=127.0.0.1 --port=8002
+```
+
+`SMART_HOTEL_API_KEY` pada `.env` HMS harus sama dengan `HMS_API_KEY` pada
+`.env` KDS.
+
+Panduan KDS selengkapnya ada di [`kds/README.md`](kds/README.md).
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
