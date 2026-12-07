@@ -19,6 +19,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Kunci API Integrasi
+    |--------------------------------------------------------------------------
+    | Dipakai KDS dan halaman QR saat memanggil REST API HMS lewat header
+    | X-API-KEY. Nilai diambil dari SMART_HOTEL_API_KEY pada .env.
+    */
+
+    'api_key' => env('SMART_HOTEL_API_KEY'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |

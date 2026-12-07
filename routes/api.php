@@ -1,19 +1,28 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\PesananApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes
+| REST API Hotel Management System (API Provider)
 |--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
+| Seluruh endpoint di bawah ini dipanggil oleh Kitchen Display System dan
+| halaman pemesanan QR di kamar. Semua dilindungi header X-API-KEY.
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware(['apikey', 'logapi'])->group(function () {
+    // Data pendukung
+    Route::get('/menu', [PesananApiController::class, 'menu']);
+    Route::get('/kamar/{qr_token}', [PesananApiController::class, 'kamarDariQr']);
+    Route::get('/statistik', [PesananApiController::class, 'statistik']);
+
+    // Pesanan (dipakai KDS)
+    Route::get('/pesanan', [PesananApiController::class, 'index']);
+    Route::get('/pesanan-riwayat', [PesananApiController::class, 'riwayat']);
+    Route::get('/pesanan/{id}', [PesananApiController::class, 'show'])->whereNumber('id');
+    Route::patch('/pesanan/{id}/status', [PesananApiController::class, 'ubahStatus'])->whereNumber('id');
+
+    // Pemesanan oleh tamu lewat QR Code
+    Route::post('/pesanan', [PesananApiController::class, 'store']);
 });
