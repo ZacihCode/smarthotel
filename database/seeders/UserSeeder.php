@@ -10,20 +10,24 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 🔹 Admin
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('123456'),
-            'role' => 'ADMIN',
-        ]);
+        // Admin
+        User::firstOrCreate(
+            ['email' => 'admin@gmail.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('123456'),
+                'role' => 'ADMIN',
+            ]
+        );
 
-        // 🔹 Tamu
-        User::create([
-            'name' => 'Dhias',
-            'email' => 'dhias@gmail.com',
-            'password' => Hash::make('123456'),
-            'role' => 'TAMU',
-        ]);
+        // Tamu
+        User::firstOrCreate(
+            ['email' => 'dhias@gmail.com'],
+            [
+                'name' => 'Dhias',
+                'password' => Hash::make('123456'),
+                'role' => 'TAMU',
+            ]
+        );
     }
 }
